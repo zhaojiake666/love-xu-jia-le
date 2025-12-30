@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>徐佳乐，我喜欢你</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .container {
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: slideUp 2s ease-in-out 0.5s forwards;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      background: white;
+      color: #ff6b9d;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      pointer-events: auto;
+      animation: popIn 1s ease-in-out 1.5s forwards;
+      opacity: 0;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 心形动画 */
+    .heart {
+      position: absolute;
+      width: 15px; height: 15px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 6s infinite ease-in-out;
+    }
+    .heart::before, .heart::after {
+      content: ""; width: 15px; height: 15px;
+      background: red; border-radius: 50%;
+      position: absolute;
+    }
+    .heart::before { top: -7.5px; left: 0; }
+    .heart::after { top: 0; left: 7.5px; }
+    @keyframes float {
+      0% { transform: rotate(-45deg) translate(0, 0); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: rotate(-45deg) translate(80px, -80px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>❤️ 徐佳乐，我喜欢你 ❤️</h1>
+    <p>从第一次见到你开始，<br>我的心就不再属于自己了。</p>
+    <button id="btn">点我接收我的心 →</button>
+  </div>
+
+  <script>
+    // 飘爱心
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.classList.add('heart');
+      h.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 600);
+
+    // 按钮点击
+    document.getElementById('btn').onclick = () => {
+      alert("徐佳乐，我喜欢你很久了！\n愿意做我女朋友吗？💖");
+      
+      // 播放音效（心跳声）
+      const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-heartbeat-1457.mp3');
+      audio.play().catch(e => console.log("声音需用户交互后才能播放"));
+
+      // 全屏爆发爱心
+      for(let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.classList.add('heart');
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.top = Math.random() * 100 + 'vh';
+          h.style.width = h.style.height = Math.random()*20+10 + 'px';
+          h.style.animationDuration = Math.random()*3+4 + 's';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 5000);
+        }, i * 30);
+      }
+    };
+  </script>
+
+</body>
+</html>
